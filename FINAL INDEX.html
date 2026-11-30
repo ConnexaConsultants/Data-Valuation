@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Business Data Valuation</title>
+<meta name="description" content="AI companies license the operational data businesses already have. Find out what yours is worth: free valuation in 48–72 hours, no obligation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain-spoken, money-serious; no hype
+   IDEA: an appraisal intake sheet: answer a few questions, get a priced estimate
+   PICTURE: the qualification quiz itself, large in the first screen, with a live fit meter
+   COLOUR and TYPE: ink #06222e field, ice #dff1f7 bands, one hot pink #ff2e7e accent; Space Grotesk + Inter
+   LAYOUT: headline full width, quiz card beneath; then how it works, fit, systems, privacy, FAQ, final CTA */
+:root{color-scheme:light dark;
+--ice:light-dark(#dff1f7,#0b2f3d);--ink:light-dark(#06222e,#e6f4f9);--deep:#06222e;--deep2:#0c3343;
+--card:light-dark(#ffffff,#0f3a4b);--line:light-dark(#b9dbe6,#245566);--mute:light-dark(#3d5f6c,#a9c8d3);
+--pink:#ff2e7e;--pinkd:#d91662;--bg:light-dark(#f4fbfd,#071c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#e6f4f9;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);border-bottom:1px solid #123f51}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:18px;text-decoration:none}
+.brand span{color:var(--pink)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{background:var(--pinkd)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+/* hero */
+.hero{background:var(--deep);color:#e6f4f9;padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(36px,6vw,64px);max-width:16ch}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:#bfdde8;margin:0 0 22px}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;list-style:none}
+.trust li{border:1px solid #2a5a6c;border-radius:999px;padding:6px 14px;font-size:14px;color:#dff1f7;white-space:nowrap}
+.trust b{color:var(--pink);font-weight:600}
+/* quiz */
+.quiz{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden}
+.qmain{padding:clamp(22px,3.5vw,40px)}
+.qside{background:var(--ice);padding:clamp(22px,3vw,36px);border-left:1px solid var(--line)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:var(--pink);border-radius:6px;transition:width .35s}
+.stepn{font-size:14px;color:var(--mute);margin:0 0 16px}
+.q h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.q p.hint{color:var(--mute);margin:0 0 18px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;font-weight:500;transition:border-color .15s,background .15s;cursor:pointer}
+.opt input:checked+span{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.opt input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.sysct{margin:14px 0 0;font-size:15px;font-weight:600}
+.sysct.ok{color:#0a8a55}
+label.f{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+input.t,select.t,textarea.t{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif}
+textarea.t{min-height:84px;resize:vertical}
+input.t:focus,select.t:focus,textarea.t:focus{border-color:var(--pink);outline:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--pink);flex:none}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.err{color:var(--pinkd);font-size:14px;font-weight:600;min-height:1.4em;margin:10px 0 0}
+.note{border-left:3px solid var(--pink);padding:8px 12px;background:color-mix(in srgb,var(--pink) 7%,transparent);border-radius:0 10px 10px 0;font-size:14px;margin-top:14px}
+.meter h4{font:500 18px "Space Grotesk";margin:0 0 4px}
+.meter .big{font:700 clamp(30px,3.6vw,40px)/1.1 "Space Grotesk";margin:4px 0 14px}
+.crit{list-style:none;padding:0;margin:0 0 18px}
+.crit li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.crit li:last-child{border:0}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;border:1.5px solid var(--line);color:var(--mute)}
+.dot.y{background:#0a8a55;border-color:#0a8a55;color:#fff}.dot.n{background:var(--pink);border-color:var(--pink);color:#fff}
+.side-foot{font-size:14px;color:var(--mute);margin:0}
+.done{text-align:left}
+.done pre{white-space:pre-wrap;background:var(--ice);border-radius:12px;padding:14px;font-size:14px;max-height:220px;overflow:auto}
+/* sections */
+.ice{background:var(--ice)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 18px "Space Grotesk";margin-bottom:14px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.reqs{list-style:none;padding:0;margin:0 0 20px}
+.reqs li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.reqs b{font:700 22px "Space Grotesk";min-width:5.2em;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;background:var(--ice)}
+tr:last-child td{border-bottom:0}
+.privacy{background:var(--deep);color:#e6f4f9}
+.privacy .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.privacy .grid div{border:1px solid #2a5a6c;border-radius:16px;padding:20px}
+.privacy p{color:#bfdde8;margin:0}
+.privacy .warn{margin-top:22px;font-size:15px;color:#dff1f7}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:500 19px "Space Grotesk";padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--pink);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.final{background:var(--pink);color:#fff;text-align:center}
+.final h2{max-width:20ch;margin-inline:auto}
+.final p{max-width:56ch;margin:0 auto 24px;font-size:18px}
+.final .btn{background:var(--deep)}.final .btn:hover{background:#000}
+footer{background:var(--deep);color:#a9c8d3;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+footer a{color:#e6f4f9}
+footer p{margin:0 0 8px}
+[hidden]{display:none!important}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}.qside{border-left:0;border-top:1px solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.privacy .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{display:none}.fields{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-size:13px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">Connexa<span>.</span> Consultants</a>
+  <div class="links"><a href="#how">How it works</a><a href="#fit">Who qualifies</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div>
+  <a class="btn sm apply" href="#quiz">Free valuation</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <h1>Is your business data worth six figures?</h1>
+    <p class="lede">AI companies license the data businesses already have, such as CRM records, invoices, support tickets and schedules, to train their models. Deals typically range from <b>$100K to $5M</b>. Your business keeps running exactly as it does now.</p>
+    <ul class="trust">
+      <li><b>Free</b> valuation</li><li>Price in <b>48–72 hrs</b></li><li><b>No</b> obligation</li><li>You approve <b>every field</b></li>
+    </ul>
+
+    <div class="quiz" id="quiz">
+      <div class="qmain">
+        <div class="prog"><i id="bar"></i></div>
+        <p class="stepn" id="stepn">Question 1 of 6 · takes about 30 seconds</p>
+        <form id="form" novalidate>
+
+          <div class="q" data-step="1">
+            <h3>Is your business currently operating?</h3>
+            <p class="hint">Closed companies qualify too, as long as the records still exist.</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="status" value="Operating"><span>Yes, we're operating</span></label>
+              <label class="opt"><input type="radio" name="status" value="Closed, records still exist"><span>Closed, but records still exist</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-step="2" hidden>
+            <h3>Where is the business based?</h3>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="country" value="United States"><span>United States</span></label>
+              <label class="opt"><input type="radio" name="country" value="Canada"><span>Canada</span></label>
+              <label class="opt"><input type="radio" name="country" value="United Kingdom"><span>United Kingdom</span></label>
+              <label class="opt"><input type="radio" name="country" value="Australia"><span>Australia</span></label>
+              <label class="opt"><input type="radio" name="country" value="Other"><span>Somewhere else</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-step="3" hidden>
+            <h3>How many employees?</h3>
+            <p class="hint">If the business has closed, use the headcount at its peak.</p>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="employees" value="Under 15"><span>Under 15</span></label>
+              <label class="opt"><input type="radio" name="employees" value="15–25"><span>15–25</span></label>
+              <label class="opt"><input type="radio" name="employees" value="26–100"><span>26–100</span></label>
+              <label class="opt"><input type="radio" name="employees" value="100+"><span>100+</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-step="4" hidden>
+            <h3>How many years of records do you have?</h3>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="years" value="Under 2 years"><span>Under 2 years</span></label>
+              <label class="opt"><input type="radio" name="years" value="2–3 years"><span>2–3 years</span></label>
+              <label class="opt"><input type="radio" name="years" value="3–5 years"><span>3–5 years</span></label>
+              <label class="opt"><input type="radio" name="years" value="5+ years"><span>5+ years</span></label>
+            </div>
+          </div>
+
+          <div class="q" data-step="5" hidden>
+            <h3>Which tools have you used to run the business?</h3>
+            <p class="hint">Pick every one that holds real data. Five or more is the sweet spot.</p>
+            <div class="opts" id="systems"></div>
+            <p class="sysct" id="sysct">0 of 5 selected</p>
+          </div>
+
+          <div class="q" data-step="6" hidden>
+            <h3>What industry are you in?</h3>
+            <select class="t" name="industry" id="industry" aria-label="Industry">
+              <option value="">Choose one…</option>
+            </select>
+            <div class="note" id="hcnote" hidden><b>Healthcare works.</b> Patient data is handled by a HIPAA-certified third-party transfer partner, which can lower the offer.</div>
+          </div>
+
+          <p class="err" id="err" role="alert"></p>
+          <div class="nav2">
+            <button type="button" class="btn ghost" id="back" hidden>Back</button>
+            <button type="button" class="btn" id="next" style="margin-left:auto">Next</button>
+          </div>
+        </form>
+
+        <div class="done" id="done" hidden>
+          <h3 id="doneh">Your fit check is done.</h3>
+          <p id="donep"></p>
+          <p style="margin:18px 0 8px;font-weight:600">The valuation form takes about 5 minutes. Have these handy:</p>
+          <ul class="crit" style="margin-bottom:8px">
+            <li><span class="dot y">✓</span>Your business website</li>
+            <li><span class="dot y">✓</span>Desk and non-desk employee counts</li>
+            <li><span class="dot y">✓</span>Years of operational data</li>
+            <li><span class="dot y">✓</span>5 systems, what each holds, and roughly how much data</li>
+          </ul>
+          <p id="systip" style="font-size:15px;color:var(--mute)"></p>
+          <div class="note">When the form asks <b>"Who referred you?"</b>, enter <b id="refname">Ari Gungormez, Connexa Consultants</b>.</div>
+          <div class="nav2" style="justify-content:flex-start">
+            <a class="btn apply" href="#">Start my free valuation</a>
+            <button type="button" class="btn ghost" id="restart">Start over</button>
+          </div>
+        </div>
+      <aside class="qside meter" aria-live="polite">
+        <h4>Your fit check</h4>
+        <div class="big" id="verdict">Let's see</div>
+        <ul class="crit" id="crit"></ul>
+        <p class="side-foot">This is a quick screen, not an offer. No contact info needed here. Your actual valuation comes after review.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="band ice" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Share the basics</h3><p>Employee count, years in business, and the systems you use. That's all to start.</p></div>
+      <div class="step"><div class="n">2</div><h3>Free valuation</h3><p>Get a price within 48–72 hours. No cost and no obligation.</p></div>
+      <div class="step"><div class="n">3</div><h3>You decide</h3><p>If you move forward, you approve exactly which systems, fields and date ranges are included.</p></div>
+      <div class="step"><div class="n">4</div><h3>Get paid</h3><p>Once the licensing agreement is signed and funded, you receive payment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="wrap two">
+    <div>
+      <h2>You're a likely fit if you have</h2>
+      <ul class="reqs">
+        <li><b>15–25+</b><span>employees</span></li>
+        <li><b>2–3+ yrs</b><span>of records</span></li>
+        <li><b>5+</b><span>systems with decent datasets</span></li>
+        <li><b>US · CA</b><span>or the UK or Australia as your base</span></li>
+      </ul>
+      <p><b>Closed your business?</b> You still qualify if the records exist.<br><b>In healthcare?</b> It works, through a HIPAA-certified transfer partner.</p>
+    </div>
+    <div>
+      <h3>Industries that tend to see strong offers</h3>
+      <ul class="tags" id="indtags"></ul>
+      <div style="margin-top:28px"><a class="btn" href="#quiz">Check my fit</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ice">
+  <div class="wrap">
+    <h2>What counts as a system?</h2>
+    <p style="max-width:62ch;color:var(--mute)">Any tool you've used to run the business that holds real data. Most companies already have five without thinking about it.</p>
+    <table class="stack">
+      <thead><tr><th>System</th><th>What it holds</th></tr></thead>
+      <tbody>
+        <tr><td><b>Google Drive</b></td><td>Files, documents, shared folders</td></tr>
+        <tr><td><b>Google Workspace / work email</b></td><td>Company email and internal communication</td></tr>
+        <tr><td><b>QuickBooks</b></td><td>Accounting and payroll</td></tr>
+        <tr><td><b>Transaction data</b></td><td>Sales, payments, order history</td></tr>
+        <tr><td><b>CRM, support, scheduling or dispatch tools</b></td><td>Customers, tickets, jobs, appointments</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <div class="wrap">
+    <h2>Your data stays protected</h2>
+    <div class="grid">
+      <div><h3>De-identified first</h3><p>Personal and confidential details are removed or replaced before anything is licensed.</p></div>
+      <div><h3>Sensitive data excluded</h3><p>Government IDs, payment details and credentials are never included.</p></div>
+      <div><h3>Originals stay put</h3><p>Your records stay in your systems. Nothing about how you operate changes.</p></div>
+    </div>
+    <p class="warn">Have your attorney review any licensing agreement before signing. Once data has been used for AI training, deleting the copy doesn't undo that training.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2>Questions owners ask</h2>
+    <details><summary>Does this disrupt how my business runs?</summary><p>No. Nothing about your day-to-day operations changes, and your original records stay in your systems.</p></details>
+    <details><summary>What does the valuation cost?</summary><p>Nothing. The valuation is free, comes back within 48–72 hours, and carries no obligation to move forward.</p></details>
+    <details><summary>Who decides what data gets shared?</summary><p>You do. If you move forward, you approve exactly which systems, fields and date ranges are included.</p></details>
+    <details><summary>My business closed. Can I still do this?</summary><p>Yes. Companies that are no longer operating qualify, as long as the records still exist.</p></details>
+    <details><summary>How big are these deals?</summary><p>Deals typically range from $100K to $5M, depending on your industry, the size and history of your data, and how many systems it spans. Every valuation is individual and no amount is guaranteed.</p></details>
+    <details><summary>When do I get paid?</summary><p>Once the licensing agreement is signed and funded.</p></details>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Find out what your data is worth</h2>
+    <p>Check your fit in 30 seconds, then get a free, no-obligation valuation in 48–72 hours.</p>
+    <a class="btn" href="#quiz">Check my fit</a> <a class="btn apply" style="background:#fff;color:var(--deep)" href="#">Go straight to valuation</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p style="font:700 18px 'Space Grotesk';color:#e6f4f9">Connexa<span style="color:var(--pink)">.</span> Consultants LLC</p>
+      <p>Ari Gungormez, CEO / Managing Director</p>
+      <p><a href="mailto:connexaconsultants@gmail.com">connexaconsultants@gmail.com</a></p>
+    </div>
+    <div>
+      <p>Connexa Consultants provides consulting and introduction services and may receive a referral fee from licensing partners. Connexa is not a law firm and does not provide legal or tax advice. Valuations are estimates; any offer depends on review and final agreement.</p>
+      <p>© <span id="yr"></span> Connexa Consultants LLC</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* Your MonetizeData referral link. Every "valuation" button on the page goes here. */
+const APPLY_URL="https://monetizedata.ai/apply?ref=partner-0a24db94daf849f8";
+/* Sub-referrals: share this page as ...?ref=cenk and the visitor is told to name that person too. */
+const SUBREF=((new URLSearchParams(location.search).get("ref")||"").replace(/[^a-z0-9 _-]/gi,"").slice(0,40));
+
+const SYSTEMS=["Google Drive","Google Workspace / Gmail","Microsoft 365 / Outlook","QuickBooks / accounting","Payroll (ADP, Gusto…)","POS / transaction data","CRM (Salesforce, HubSpot…)","Support / helpdesk","Scheduling / dispatch","E-commerce (Shopify…)","Project management","Industry-specific software"];
+const INDUSTRIES=["Law firm","Bank / lender","Construction","Accounting & tax","Healthcare","Dental","Technology","Consumer brand","Multi-location restaurant group","E-commerce","HVAC & field services","Real estate","Logistics & transportation","Manufacturing","Other"];
+const STRONG=["Law firms","Banks & lenders","Construction","Accounting & tax","Healthcare & dental","Technology","Consumer brands","Multi-location restaurants","E-commerce","HVAC & field services"];
+const TOTAL=6;
+const $=id=>document.getElementById(id);
+const form=$("form"),steps=[...form.querySelectorAll(".q")];
+let cur=1;
+
+$("systems").innerHTML=SYSTEMS.map((s,i)=>`<label class="opt"><input type="checkbox" name="systems" value="${s}" id="sys${i}"><span>${s}</span></label>`).join("");
+$("industry").innerHTML+=INDUSTRIES.map(s=>`<option>${s}</option>`).join("");
+$("indtags").innerHTML=STRONG.map(s=>`<li>${s}</li>`).join("");
+$("yr").textContent=new Date().getFullYear();
+
+const val=n=>(form.querySelector(`[name="${n}"]:checked`)||{}).value||"";
+const sys=()=>[...form.querySelectorAll('[name="systems"]:checked')].map(x=>x.value);
+
+function checks(){
+  const c=val("country"),e=val("employees"),y=val("years"),s=sys().length;
+  return [
+    {l:"US, Canada, UK or Australia",v:c?c!=="Other":null},
+    {l:"15+ employees",v:e?e!=="Under 15":null},
+    {l:"2+ years of records",v:y?y!=="Under 2 years":null},
+    {l:"5+ systems with data",v:cur>5||s?s>=5:null}
+  ];
+}
+function renderMeter(){
+  const cs=checks();
+  $("crit").innerHTML=cs.map(c=>`<li><span class="dot ${c.v===true?"y":c.v===false?"n":""}">${c.v===true?"✓":c.v===false?"!":""}</span>${c.l}</li>`).join("");
+  const known=cs.filter(c=>c.v!==null),miss=known.filter(c=>!c.v).length;
+  $("verdict").textContent=!known.length?"Let's see":miss===0?(known.length===4?"Strong fit":"Looking good"):miss===1?"Worth a look":"Long shot";
+  const n=sys().length,el=$("sysct");el.textContent=`${n} of 5 selected`+(n>=5?". You're in range.":"");el.classList.toggle("ok",n>=5);
+  $("hcnote").hidden=!/Healthcare|Dental/.test($("industry").value);
+}
+function show(){
+  steps.forEach(s=>s.hidden=+s.dataset.step!==cur);
+  $("bar").style.width=((cur-1)/TOTAL*100)+"%";
+  $("stepn").textContent=`Question ${cur} of ${TOTAL}`+(cur===1?" · takes about 60 seconds":"");
+  $("back").hidden=cur===1;
+  $("next").textContent=cur===TOTAL?"See my result":"Next";
+  $("err").textContent="";
+  renderMeter();
+}
+function valid(){
+  const need={1:"status",2:"country",3:"employees",4:"years"}[cur];
+  if(need&&!val(need))return "Pick one to continue.";
+  if(cur===5&&!sys().length)return "Pick at least one tool.";
+  if(cur===6&&!$("industry").value)return "Choose your industry.";
+  return "";
+}
+function finish(){
+  const v=$("verdict").textContent,n=sys().length;
+  $("bar").style.width="100%";
+  form.hidden=true;$("done").hidden=false;$("stepn").textContent="Fit check complete";
+  $("doneh").textContent=v==="Strong fit"?"Strong fit. You're a good candidate.":v==="Worth a look"?"Worth a look. You may still qualify.":"Long shot, but the valuation is free.";
+  $("donep").textContent=v==="Strong fit"?"Your business matches every criterion. Get your free, no-obligation valuation now.":"You missed one or more criteria, but every business is reviewed individually and the valuation costs nothing.";
+  $("systip").textContent=n>=5?`You picked ${n} systems: ${sys().join(", ")}.`:`You picked ${n} system${n===1?"":"s"}. The form needs at least 5, so think about email, files, accounting, payroll, sales and scheduling tools.`;
+  $("quiz").scrollIntoView({block:"start"});
+}
+$("restart").addEventListener("click",()=>{form.reset();cur=1;form.hidden=false;$("done").hidden=true;show()});
+$("next").addEventListener("click",()=>{
+  const e=valid();if(e){$("err").textContent=e;return}
+  if(cur<TOTAL){cur++;show()}else finish();
+});
+$("back").addEventListener("click",()=>{if(cur>1){cur--;show()}});
+form.addEventListener("change",e=>{
+  renderMeter();
+  if(e.target.type==="radio"&&cur<5)setTimeout(()=>{if(!valid()){cur++;show()}},220);
+});
+form.addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll(".apply").forEach(a=>a.href=APPLY_URL);
+if(SUBREF)$("refname").textContent="Ari Gungormez, Connexa Consultants (via "+SUBREF+")";
+show();
+}
+</script>
+</body>
+</html>
