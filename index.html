@@ -136,6 +136,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <ul class="trust">
       <li><b>30-second</b> prequalification</li><li><b>No</b> contact info needed</li><li><b>No</b> obligation</li><li>You approve <b>every field</b></li>
     </ul>
+    <p style="margin:-18px 0 28px;font-size:15px;color:#bfdde8">Already know you qualify? <a class="apply" href="https://monetizedata.ai/ref/partner-0a24db94daf849f8" style="color:#fff;font-weight:600">Go straight to the application</a></p>
 
     <div class="quiz" id="quiz">
       <div class="qmain">
@@ -209,7 +210,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <div class="done" id="done" hidden>
           <h3 id="doneh">Your prequalification is done.</h3>
           <p id="donep"></p>
-          <p style="margin:18px 0 8px;font-weight:600">Next step: apply with our licensing partner, MonetizeData.ai. The application takes about 5 minutes, and their team reviews it and prepares your valuation. Have these handy:</p>
+          <p style="margin:18px 0 8px;font-weight:600">Next step: apply with our licensing partner, MonetizeData.ai. Tap Apply now, then "Value Your Data" on their page. The application takes about 5 minutes, and their team reviews it and prepares your valuation. Have these handy:</p>
           <ul class="crit" style="margin-bottom:8px">
             <li><span class="dot y">✓</span>Your business website</li>
             <li><span class="dot y">✓</span>Desk and non-desk employee counts</li>
@@ -219,7 +220,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
           <p id="systip" style="font-size:15px;color:var(--mute)"></p>
           <div class="note">When the form asks <b>"Who referred you?"</b>, enter <b id="refname">Ari Gungormez, Connexa Consultants</b>.</div>
           <div class="nav2" style="justify-content:flex-start">
-            <a class="btn apply" href="#">Apply now</a>
+            <a class="btn apply" href="https://monetizedata.ai/ref/partner-0a24db94daf849f8">Apply now</a>
             <button type="button" class="btn ghost" id="restart">Start over</button>
           </div>
         </div>
@@ -311,7 +312,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="wrap">
     <h2>See if your business qualifies</h2>
     <p>Prequalify in 30 seconds. If you're a fit, apply with our licensing partner for a free, no-obligation valuation.</p>
-    <a class="btn" href="#quiz">Start prequalification</a> <a class="btn apply" style="background:#fff;color:var(--deep)" href="#">Skip to application</a>
+    <a class="btn" href="#quiz">Start prequalification</a> <a class="btn apply" style="background:#fff;color:var(--deep)" href="https://monetizedata.ai/ref/partner-0a24db94daf849f8">Skip to application</a>
   </div>
 </section>
 
@@ -332,7 +333,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <script>
 {
 /* Your MonetizeData referral link. Every "valuation" button on the page goes here. */
-const APPLY_URL="https://monetizedata.ai/apply?ref=partner-0a24db94daf849f8";
+const APPLY_URL="https://monetizedata.ai/ref/partner-0a24db94daf849f8";
 /* Sub-referrals: share this page as ...?ref=cenk and the visitor is told to name that person too. */
 const SUBREF=((new URLSearchParams(location.search).get("ref")||"").replace(/[^a-z0-9 _-]/gi,"").slice(0,40));
 
